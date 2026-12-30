@@ -5,7 +5,7 @@ room, grab the mixtape and get out. Then build a nastier dungeon for the other g
 
 ## Play
 
-Download this repo and open `index.html` in a browser.
+**https://looknorthwest-dev.github.io/dungeon-duel/**
 
 Arrows or WASD move, Space waits, F lights oil. Nothing moves until you do.
 
