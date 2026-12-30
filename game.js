@@ -8,6 +8,7 @@ const COLOR = {
   a: "#77685c", l: "#4a403c", // road, lava rock
   c: "#cfc8b8", o: "#0f0b12", // roof shadow, oil
   y: "#f2c14e", // flame
+  x: "#c4261d", h: "#8c1a18", j: "#3d5f8f", // hoodie red, its shadow, denim
 };
 
 // 12x12 pixel art. A space is see-through.
@@ -24,14 +25,6 @@ const SPRITE = {
     "wwwwwwwwwwww", "wwkkkkkkkkww", "wkrrrkkrrrkw", "wkrurkkrurkw",
     "wkrurkkrurkw", "wkrrrkkrrrkw", "wkrrdkkdrrkw", "wkrrrkkrrrkw",
     "wkrrrkkrrrkw", "wkrrrkkrrrkw", "wkrrrkkrrrkw", "wkkkkkkkkkkw"],
-  hero: [
-    "    kkkk    ", "   kbbbbk   ", "   kddddk   ", "   kdkdkk   ",
-    "    dddd    ", "   rrrrrr   ", "  rrkrrkrr  ", "  drkrrkrd  ",
-    "   rrrrrr   ", "   uuuuuu   ", "   uu  uu   ", "  kkk  kkk  "],
-  cheer: [
-    " d  kkkk  d ", " r kbbbbk r ", " r kddddk r ", " r kdkdkk r ",
-    " rr dddd rr ", "  rrrrrrrr  ", "    krrk    ", "    krrk    ",
-    "   rrrrrr   ", "   uuuuuu   ", "   uu  uu   ", "  kkk  kkk  "],
   oil: [
     "            ", "    oooo    ", "  oouuoooo  ", " oouooooooo ",
     " oooooooooo ", "oooooooosooo", "ooooooossooo", " oooooooooo ",
@@ -378,6 +371,22 @@ addEventListener("keydown", event => {
   draw();
 });
 
+// One button per character. The choice is remembered on this computer.
+function pick(id) {
+  if (!CHARACTERS[id]) id = "luke";
+  Object.assign(SPRITE, CHARACTERS[id]);
+  localStorage.setItem("player", id);
+  for (const button of picker.children) button.setAttribute("aria-pressed", button.value === id);
+}
+
+const picker = document.getElementById("picker");
+for (const [id, { name }] of Object.entries(CHARACTERS)) {
+  const button = Object.assign(document.createElement("button"), { value: id, textContent: name });
+  button.onclick = () => { pick(id); button.blur(); draw(); };
+  picker.append(button);
+}
+
+pick(localStorage.getItem("player"));
 enterWorld();
 say("Walk to the old high school. The doors are open. Probably fine.");
 draw();

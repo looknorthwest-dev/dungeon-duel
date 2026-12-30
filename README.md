@@ -9,6 +9,10 @@ room, grab the mixtape and get out. Then build a nastier dungeon for the other g
 
 Arrows or WASD move, Space waits, F lights oil. Nothing moves until you do.
 
+## Your character
+
+Redraw `characters/bryon.js`, then pick B$ above the map. The game remembers your choice.
+
 ## Build your dungeon
 
 1. Copy `dungeons/luke.js` to `dungeons/bryon.js` and change `DUNGEONS.luke` to `DUNGEONS.bryon`.
