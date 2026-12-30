@@ -1,0 +1,6 @@
+# Private notes and local settings stay off GitHub.
+BryonandLukecontext.md
+CLAUDE.md
+.claude/
+.DS_Store
+_playtest.html
