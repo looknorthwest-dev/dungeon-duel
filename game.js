@@ -362,22 +362,43 @@ function drawTile(c, x, y) {
     const h = (x * 73 + y * 151 + n * 37) * 2654435761 >>> 8;
     ctx.fillRect(x * TILE + (h % 12) * PIXEL, y * TILE + ((h >> 4) % 12) * PIXEL, PIXEL, PIXEL);
   }
+}
+
+function drawThing(c, x, y) {
   const sprite = { T: "tree", H: "house", B: "house", J: "house", o: "oil",
                    "<": "stairs", $: "tape", t: "torch", f: "fire" }[c] || (WORLD.entrances[c] && "door");
   if (sprite) drawSprite(sprite, x, y);
+}
+
+// Smooth roads, stamped in square art pixels so they match everything else.
+function drawStreets() {
+  ctx.fillStyle = COLOR.a;
+  for (const street of WORLD.streets) {
+    street.slice(1).forEach(([x2, y2], i) => {
+      const [x1, y1] = street[i];
+      const steps = Math.ceil(Math.hypot(x2 - x1, y2 - y1) * 12);
+      for (let n = 0; n <= steps; n++) {
+        const at = (a, b) => (Math.round((a + (b - a) * n / steps) * 12) - 3) * PIXEL;
+        ctx.fillRect(at(x1, x2), at(y1, y2), 6 * PIXEL, 6 * PIXEL);
+      }
+    });
+  }
 }
 
 function draw() {
   canvas.width = area.map[0].length * TILE;
   canvas.height = area.map.length * TILE;
   area.map.forEach((row, y) => row.forEach((c, x) => drawTile(c, x, y)));
+  if (!area.underground) drawStreets();
+  // Things that stand on the ground go on top of the streets.
+  area.map.forEach((row, y) => row.forEach((c, x) => drawThing(c, x, y)));
   if (!area.underground) drawLandmarks();
   monsters.forEach(m => drawSprite("jackalope", m.x, m.y));
   const jumping = cheer && (cheer.frame === 0 || cheer.frame === 2);
   drawSprite(cheer ? "cheer" : "hero", hero.x, jumping ? hero.y - .4 : hero.y);
   if (area.underground && hasTorch) drawSprite("held", hero.x, hero.y);
   if (area.underground) return;
-  ctx.font = "bold 16px ui-monospace, Menlo, monospace";
+  ctx.font = "bold 22px ui-monospace, Menlo, monospace";
   ctx.textAlign = "center";
   ctx.lineWidth = 4;
   ctx.strokeStyle = COLOR.k;

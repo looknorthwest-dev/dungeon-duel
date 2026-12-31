@@ -21,4 +21,6 @@ Jon: same deal with `characters/jon.js`. The game remembers your choice.
 3. In `index.html`, add `<script src="dungeons/bryon.js"></script>` under Luke's.
 4. In `world.js`, add `"2": "bryon"` to `entrances` and draw a `2` somewhere on the map.
 
+Street shapes © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
 The code was written with Claude. The bad ideas are our own.
