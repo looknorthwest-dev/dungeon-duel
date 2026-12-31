@@ -57,6 +57,39 @@ const SPRITE = {
 
 // Big pictures. box(x, y, width, height, color) works in art pixels, 12 to a tile.
 const LANDMARK = {
+  C(box) { // Tollgate clubhouse: 3 x 2 tiles
+    box(9, 0, 18, 6, "k"); // gable
+    box(11, 2, 14, 4, "r");
+    box(0, 6, 36, 18, "k");
+    box(1, 7, 34, 4, "r"); // long roof
+    box(1, 11, 34, 12, "b");
+    for (const x of [4, 10, 22, 28]) {
+      box(x, 14, 4, 5, "u");
+      box(x, 14, 4, 1, "w");
+    }
+    box(15, 13, 6, 11, "k");
+    box(16, 14, 4, 10, "e");
+  },
+  P(box) { // swimming pool: 2 x 2 tiles
+    box(0, 0, 24, 24, "a"); // fence
+    box(1, 1, 22, 22, "c");
+    box(4, 3, 16, 18, "w");
+    box(5, 4, 14, 16, "u");
+    for (const x of [9, 14]) for (let y = 5; y < 19; y += 3) box(x, y, 1, 2, "w"); // lanes
+    box(18, 6, 3, 1, "a"); // ladder
+    box(18, 9, 3, 1, "a");
+  },
+  N(box) { // tennis court: 2 x 2 tiles
+    box(0, 0, 24, 24, "g");
+    box(3, 2, 18, 20, "w");
+    box(4, 3, 16, 18, "r");
+    box(7, 3, 1, 18, "w");
+    box(16, 3, 1, 18, "w");
+    box(7, 7, 10, 1, "w");
+    box(7, 16, 10, 1, "w");
+    box(11, 7, 1, 10, "w");
+    box(1, 11, 22, 2, "k"); // net
+  },
   S(box) { // the old high school, seen from the front: 7 x 4 tiles
     box(27, 2, 30, 24, "k"); // the gym, rising behind
     box(28, 3, 14, 23, "w");
@@ -123,7 +156,7 @@ const parse = text => text.trim().split("\n").map(row => row.split(""));
 let area, hero, monsters, turn, returnTo, hasTape, hasTorch, fire;
 let cheer = null; // { line, frame } while celebrating
 
-const CHEERS = ["I fuckin' did it!", "Mission accomplished."];
+const CHEERS = ["I fuckin' did it!", "Mission accomplished.", "Huzzah!"];
 const SAFE_DISTANCE = 8; // steps between the stairs and a new jackalope
 const FIRE_TURNS = 3; // how long burning oil lasts after the turn you light it
 
@@ -171,7 +204,7 @@ function farSpots(start, min) {
 
 function open(x, y) {
   const c = area.map[y]?.[x];
-  return c !== undefined && !(area.underground ? "#" : "THBCSR").includes(c);
+  return c !== undefined && !(area.underground ? "#" : "THBJCPNSR").includes(c);
 }
 
 const caught = () => monsters.some(m => m.x === hero.x && m.y === hero.y);
@@ -247,7 +280,10 @@ function takeTurn(dx, dy) {
   if (!area.underground) {
     if (target === "B") say("Bryon's house. He's probably playing something.");
     if (target === "H") say("Home. No snacks in the dungeon, so eat now.");
+    if (target === "J") say("Jon's house. Invitation pending.");
     if (target === "C") say("Tollgate clubhouse.");
+    if (target === "P") say("Pool's closed until Memorial Day.");
+    if (target === "N") say("Tennis court. Nobody brought a racket.");
     if (!open(x, y)) return;
     const from = hero;
     hero = { x, y };
@@ -326,7 +362,7 @@ function drawTile(c, x, y) {
     const h = (x * 73 + y * 151 + n * 37) * 2654435761 >>> 8;
     ctx.fillRect(x * TILE + (h % 12) * PIXEL, y * TILE + ((h >> 4) % 12) * PIXEL, PIXEL, PIXEL);
   }
-  const sprite = { T: "tree", H: "house", B: "house", C: "house", o: "oil",
+  const sprite = { T: "tree", H: "house", B: "house", J: "house", o: "oil",
                    "<": "stairs", $: "tape", t: "torch", f: "fire" }[c] || (WORLD.entrances[c] && "door");
   if (sprite) drawSprite(sprite, x, y);
 }

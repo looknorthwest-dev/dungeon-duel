@@ -1,32 +1,36 @@
 // Sisters, Oregon, 1990s, squished. Draw with characters; every row is the same length.
 //   .  dirt          T  ponderosa       =  road
-//   H  Luke's house  B  Bryon's house   C  Tollgate clubhouse
+//   H  Luke's house  B  Bryon's house   J  Jon's house
+//   C  clubhouse     P  swimming pool   N  tennis court
 //   S  school        R  Ray's           F  track and football field
 //   1  a dungeon entrance
-// S, R and F are big pictures, stretched over the block you draw. Keep their sizes.
+// C, P, N, S, R and F are big pictures, stretched over the block you draw. Keep their sizes.
 const WORLD = {
   entrances: { "1": "luke" }, // entrance character -> whose dungeon is behind it
   labels: [ // [text, column, row]
-    ["Luke's", 8, 0], ["Bryon's", 5, 4], ["Hwy 20", 17, 3], ["McKenzie Hwy", 2, 16],
+    ["Luke's", 8, 0], ["Bryon's", 4, 3], ["Tollgate", 12, 5], ["Jon's House", 7, 10],
+    ["Hwy 20", 20, 3], ["McKenzie Hwy", 3, 18],
   ],
   map: `
-T.=.T..T...==..T.TT..T.T
-..=..T..H...==....T.....
-T.=T....=..T.==.T....T..
-..=======..T..==...T...T
-.T=.===........==.T.....
-..=..B===.C.....==...T..
-T.=..T..===========..T..
-.T=....T.......T..==...T
-..=.T...FFFT.......==...
-T.=.....FFF....T....==.T
-..=..T..FFF..T.......==.
-.T=.....FFF........RRR==
-T.=...T....SSS.....RRR.T
-===........SSS...T....T.
-..===....SSSSSSS....T...
-.T..===..SSS1SSS..T....T
-......===...=.......T...
-T....T..================
+T=.T.T.....T..==.....T.T
+.=......H......==.T.....
+.=.T..======.T..==......
+.=....T.=........==...T.
+T=..B...=..T....T.==....
+.=.======NN........==...
+.=......=NNCCC......==.T
+.=T..T..=..CCCPP..T..==.
+.=......=.....PP.....T==
+T=.=================...=
+.=......=............T.=
+.=..T..J=..T.....T.....=
+T=......=.T...T....RRR..
+.=.T.FFF...........RRR..
+.=...FFF.SSSSSSS......T.
+==...FFF.SSSSSSS.T......
+.==..FFF.SSSSSSS........
+.====....SSS1SSS....T..T
+....====....=...........
+..T....=================
 `,
 };

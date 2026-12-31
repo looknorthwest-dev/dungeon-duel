@@ -11,7 +11,8 @@ Arrows or WASD move, Space waits, F lights oil. Nothing moves until you do.
 
 ## Your character
 
-Redraw `characters/bryon.js`, then pick B$ above the map. The game remembers your choice.
+Redraw `characters/bryon.js`, then pick B$ above the map.
+Jon: same deal with `characters/jon.js`. The game remembers your choice.
 
 ## Build your dungeon
 
