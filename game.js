@@ -156,6 +156,10 @@ const parse = text => text.trim().split("\n").map(row => row.split(""));
 let area, hero, monsters, turn, returnTo, hasTape, hasTorch, fire;
 let cheer = null; // { line, frame } while celebrating
 
+// Plays only underground. M mutes it, and the choice is remembered.
+const music = Object.assign(new Audio("music/dungeon.m4a"), { loop: true, volume: .5 });
+music.muted = localStorage.getItem("muted") === "yes";
+
 const CHEERS = ["I fuckin' did it!", "Mission accomplished.", "Huzzah!"];
 const SAFE_DISTANCE = 8; // steps between the stairs and a new jackalope
 const FIRE_TURNS = 3; // how long burning oil lasts after the turn you light it
@@ -171,6 +175,7 @@ function enterWorld(position) {
   area = { map: parse(WORLD.map), underground: false };
   hero = position || { x: find(area.map, "H")[0].x, y: find(area.map, "H")[0].y + 1 };
   monsters = [];
+  music.pause();
 }
 
 function enterDungeon(id) {
@@ -184,6 +189,8 @@ function enterDungeon(id) {
   hasTape = false;
   hasTorch = false;
   fire = 0;
+  music.currentTime = 0;
+  music.play().catch(() => {}); // no music is no reason to stop the game
   say(`${dungeon.name}. Grab the mixtape and get back to the stairs.`);
 }
 
@@ -419,7 +426,12 @@ const KEYS = {
 addEventListener("keydown", event => {
   const move = KEYS[event.key];
   const light = event.key.toLowerCase() === "f";
-  if (!(move || light) || event.metaKey || event.ctrlKey) return;
+  if (event.metaKey || event.ctrlKey) return;
+  if (event.key.toLowerCase() === "m") {
+    music.muted = !music.muted;
+    localStorage.setItem("muted", music.muted ? "yes" : "no");
+  }
+  if (!(move || light)) return;
   event.preventDefault();
   if (cheer && cheer.frame < 4) return; // let them have their moment
   cheer = null;

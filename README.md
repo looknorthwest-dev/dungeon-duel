@@ -7,7 +7,7 @@ room, grab the mixtape and get out. Then build a nastier dungeon for the other g
 
 **https://looknorthwest-dev.github.io/dungeon-duel/**
 
-Arrows or WASD move, Space waits, F lights oil. Nothing moves until you do.
+Arrows or WASD move, Space waits, F lights oil, M mutes the music. Nothing moves until you do.
 
 ## Your character
 
